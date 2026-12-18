@@ -102,13 +102,14 @@
   }
 
   function bg() {
-    ctx.fillStyle = '#111215'; ctx.fillRect(0, 0, W, H);
+    const lg = ctx.createLinearGradient(0, 0, W, H); lg.addColorStop(0, '#0c1a3c'); lg.addColorStop(1, '#0a1430');
+    ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
     const gx = (NX0 + NX1) / 2, gy = (NY0 + NY1) / 2;
     const g = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(W, H) * .6);
-    g.addColorStop(0, 'rgba(70,52,38,1)'); g.addColorStop(.45, 'rgba(34,30,28,.7)'); g.addColorStop(1, 'rgba(17,18,21,0)');
+    g.addColorStop(0, 'rgba(48,96,190,.85)'); g.addColorStop(.45, 'rgba(24,52,112,.55)'); g.addColorStop(1, 'rgba(12,26,60,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     // feines Raster wie Riffelblech
-    ctx.strokeStyle = 'rgba(255,255,255,.025)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(160,200,255,.05)'; ctx.lineWidth = 1;
     for (let x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H); ctx.stroke(); }
     for (let y = 0; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y + .5); ctx.lineTo(W, y + .5); ctx.stroke(); }
   }
@@ -120,7 +121,7 @@
     ctx.fillStyle = '#ece6dc'; ctx.font = `700 ${label.s1}px "Inter Display","Segoe UI",Arial,sans-serif`;
     ctx.letterSpacing = (label.s1 * .3) + 'px';
     ctx.fillText('JAHRE', label.x + label.s1 * .15, label.y + dy);
-    ctx.fillStyle = '#e0a458'; ctx.font = `500 ${label.s2}px "Inter","Segoe UI",Arial,sans-serif`;
+    ctx.fillStyle = '#8cb8ff'; ctx.font = `500 ${label.s2}px "Inter","Segoe UI",Arial,sans-serif`;
     ctx.letterSpacing = (label.s2 * .2) + 'px';
     ctx.fillText('1926 – 2026', label.x + label.s2 * .1, label.y + label.s1 * 1.35 + dy);
     ctx.restore();
