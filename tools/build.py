@@ -34,7 +34,7 @@ def header(active):
     <nav aria-label="Hauptnavigation"><ul class="menu">{items}</ul></nav>
     <div class="nav-cta">
       <span class="status"><i></i><span>Öffnungszeiten</span></span>
-      <a class="btn sm" href="tel:+4940786424">{ICON["phone"]} 040 786424</a>
+      <a class="btn sm" href="tel:+4940786424">{ICON["phone"]} 040 78 64 24</a>
       <button class="burger" aria-label="Menü" aria-expanded="false"><span></span></button>
     </div>
   </div>
@@ -50,7 +50,7 @@ FOOTER = f'''<footer class="site-footer">
       </div>
       <div><h4>Kontakt</h4><ul>
         <li>Ausschläger Elbdeich 74–78<br>20539 Hamburg</li>
-        <li><a href="tel:+4940786424">Tel. 040 786424</a></li>
+        <li><a href="tel:+4940786424">Tel. 040 78 64 24</a></li>
         <li><a href="tel:+4940786390">Tel. 040 78 63 90</a></li>
         <li>Fax 040 78 53 29</li>
         <li><a href="mailto:info@helmuthhahn.de">info@helmuthhahn.de</a></li></ul></div>
@@ -85,7 +85,7 @@ def page(file, title, desc, body, extra_js="", body_class=""):
 <link rel="preload" href="assets/fonts/interdisplay-800.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/img-fallback.js"></script>
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"RecyclingCenter","name":"Helmuth Hahn GmbH & Co. KG","foundingDate":"1926","url":"https://www.helmuthhahn.de/","telephone":"+49 40 786424","faxNumber":"+49 40 785329","email":"info@helmuthhahn.de","address":{{"@type":"PostalAddress","streetAddress":"Ausschläger Elbdeich 74-78","postalCode":"20539","addressLocality":"Hamburg","addressCountry":"DE"}},"openingHoursSpecification":[{{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"07:00","closes":"16:00"}},{{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"07:00","closes":"15:45"}}]}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"RecyclingCenter","name":"Helmuth Hahn GmbH & Co. KG","foundingDate":"1926","url":"https://www.helmuthhahn.de/","telephone":"+49 40 78 64 24","faxNumber":"+49 40 78 53 29","email":"info@helmuthhahn.de","address":{{"@type":"PostalAddress","streetAddress":"Ausschläger Elbdeich 74-78","postalCode":"20539","addressLocality":"Hamburg","addressCountry":"DE"}},"openingHoursSpecification":[{{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"07:00","closes":"16:00"}},{{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"07:00","closes":"15:45"}}]}}</script>
 </head>
 <body{' class="' + body_class + '"' if body_class else ''}>
 {header(file)}
@@ -117,7 +117,7 @@ def cta(h="Fragen zu Material, Mengen oder Abholung?", p="Rufen Sie uns an oder 
     <h2>{h}</h2>
     <p class="lead">{p}</p>
     <div class="actions">
-      <a class="btn" href="tel:+4940786424">{ICON["phone"]} 040 786424</a>
+      <a class="btn" href="tel:+4940786424">{ICON["phone"]} 040 78 64 24</a>
       <a class="btn ghost" href="kontakt.html">Anfahrt &amp; Kontakt {ICON["arrow"]}</a>
     </div>
   </div>
@@ -201,7 +201,8 @@ index_body = f'''
   <div class="stats reveal">
     <div class="stat"><b data-count="100" data-plain>0</b><span>Jahre Erfahrung im Metallhandel</span></div>
     <div class="stat"><b data-count="1999" data-plain>0</b><span>zertifiziert als Entsorgungsfachbetrieb</span></div>
-    <div class="stat"><b data-count="30000">0<small>kg</small></b><span>Wiegebereich unserer Brückenwaage</span></div>
+    <div class="stat"><b data-count="30000">0<small>kg</small></b><span>geeichte Brückenwaage (LKW)</span></div>
+    <div class="stat"><b data-count="3000">0<small>kg</small></b><span>geeichte Plattformwaage</span></div>
     <div class="stat"><b data-count="16" data-plain>0</b><span>zertifizierte Abfallschlüssel nach AVV</span></div>
   </div>
 </div></section>
@@ -456,7 +457,7 @@ kontakt_body = f'''
     <h3>Helmuth Hahn GmbH &amp; Co. KG</h3>
     <ul class="info-list" style="margin-top:18px">
       <li><a href="https://www.openstreetmap.org/search?query=Ausschl%C3%A4ger%20Elbdeich%2074%2C%2020539%20Hamburg" target="_blank" rel="noopener">{ICON["pin"]}<span><small>Adresse</small>Ausschläger Elbdeich 74–78, 20539 Hamburg</span></a></li>
-      <li><a href="tel:+4940786424">{ICON["phone"]}<span><small>Telefon</small>040 786424</span></a></li>
+      <li><a href="tel:+4940786424">{ICON["phone"]}<span><small>Telefon</small>040 78 64 24</span></a></li>
       <li><a href="tel:+4940786390">{ICON["phone"]}<span><small>Telefon</small>040 78 63 90</span></a></li>
       <li><div>{ICON["fax"]}<span><small>Fax</small>040 78 53 29</span></div></li>
       <li><a href="mailto:info@helmuthhahn.de">{ICON["mail"]}<span><small>E-Mail</small>info@helmuthhahn.de</span></a></li>
@@ -489,14 +490,14 @@ kontakt_body = f'''
 </div></section>
 '''
 page("kontakt.html", "Kontakt & Anfahrt – Helmuth Hahn GmbH & Co. KG, Hamburg",
-     "Helmuth Hahn GmbH & Co. KG, Ausschläger Elbdeich 74-78, 20539 Hamburg. Telefon 040 786424, info@helmuthhahn.de. Mo–Do 7–16 Uhr, Fr 7–15:45 Uhr.", kontakt_body)
+     "Helmuth Hahn GmbH & Co. KG, Ausschläger Elbdeich 74-78, 20539 Hamburg. Telefon 040 78 64 24, info@helmuthhahn.de. Mo–Do 7–16 Uhr, Fr 7–15:45 Uhr.", kontakt_body)
 
 # ------------------------------------------------------------------ Impressum
 imp_body = f'''
 <section class="section" style="padding-top:150px"><div class="wrap prose">
   <span class="eyebrow">Rechtliches</span><h1 class="split-text">Impressum</h1>
   <p><b>Helmuth Hahn GmbH &amp; Co. KG</b><br>Ausschläger Elbdeich 74–78<br>20539 Hamburg</p>
-  <p>Telefon: <a href="tel:+4940786424">+49 40 786424</a><br>Fax: +49 40 78 53 29<br>E-Mail: <a href="mailto:info@helmuthhahn.de">info@helmuthhahn.de</a></p>
+  <p>Telefon: <a href="tel:+4940786424">+49 40 78 64 24</a><br>Fax: +49 40 78 53 29<br>E-Mail: <a href="mailto:info@helmuthhahn.de">info@helmuthhahn.de</a></p>
   <dl>
     <dt>USt-IdNr.</dt><dd>DE 118857922</dd>
     <dt>Steuernummer</dt><dd>46/628/01440</dd>
