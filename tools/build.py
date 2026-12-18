@@ -3,6 +3,7 @@
 Aufruf:  python tools/build.py   (schreibt *.html ins Projektverzeichnis)"""
 from pathlib import Path
 from html import escape
+import json
 
 ROOT = Path(__file__).resolve().parent.parent
 IMG = "assets/img/"
@@ -87,6 +88,7 @@ def page(file, title, desc, body, extra_js=""):
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/interdisplay-800.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/img-fallback.js"></script>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"RecyclingCenter","name":"Helmuth Hahn GmbH & Co. KG","foundingDate":"1926","url":"https://www.helmuthhahn.de/","telephone":"+49 40 786424","faxNumber":"+49 40 785329","email":"info@helmuthhahn.de","address":{{"@type":"PostalAddress","streetAddress":"Ausschläger Elbdeich 74-78","postalCode":"20539","addressLocality":"Hamburg","addressCountry":"DE"}},"openingHoursSpecification":[{{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"07:00","closes":"16:00"}},{{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"07:00","closes":"15:45"}}]}}</script>
 </head>
 <body>
@@ -124,6 +126,21 @@ def cta(h="Fragen zu Material, Mengen oder Abholung?", p="Rufen Sie uns an oder 
     </div>
   </div>
 </div></section>'''
+
+# Bild-Fallback: fehlt ein Bild lokal (Skript noch nicht ausgeführt), wird es von helmuthhahn.de geladen
+_cfg = json.loads((ROOT / "tools" / "images.json").read_text(encoding="utf-8"))
+_map = {k: _cfg["base"] + v for k, v in _cfg["images"].items()}
+(ROOT / "assets" / "js" / "img-fallback.js").write_text(
+    "/* automatisch erzeugt von tools/build.py */\n(() => {\n  const MAP = " + json.dumps(_map, ensure_ascii=False) + ";\n"
+    "  const remote = src => MAP[src.split('/').pop().split('?')[0]];\n"
+    "  const fix = img => { const r = remote(img.getAttribute('src') || ''); if (r && img.src !== r) img.src = r; };\n"
+    "  document.addEventListener('error', e => { if (e.target.tagName === 'IMG') fix(e.target); }, true);\n"
+    "  const run = () => {\n  document.querySelectorAll('img').forEach(img => { if (img.complete && img.naturalWidth === 0) fix(img); });\n"
+    "  document.querySelectorAll('.gallery a').forEach(a => { const t = new Image(); t.onerror = () => { const r = remote(a.getAttribute('href')); if (r) a.href = r; }; t.src = a.getAttribute('href'); });\n"
+    "  document.querySelectorAll('[style*=\"url(\"]').forEach(el => {\n"
+    "    const m = el.getAttribute('style').match(/url\\(([^)]+)\\)/); if (!m) return;\n"
+    "    const t = new Image(); t.onerror = () => { const r = remote(m[1]); if (r) el.style.backgroundImage = `url(\"${r}\")`; }; t.src = m[1];\n"
+    "  });\n  };\n  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', run) : run();\n})();\n", encoding="utf-8")
 
 # ------------------------------------------------------------------ Startseite
 MATERIALS = ["Altmetall", "NE-Metalle", "Kupfer", "Messing", "Aluminium", "Blei", "Zink", "Zinn", "Edelstahl V2A / V4A",
