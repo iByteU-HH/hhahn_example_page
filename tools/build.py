@@ -171,6 +171,7 @@ index_body = f'''
       <div><b>100 Jahre</b>Familienunternehmen</div>
       <div><b>seit 1999</b>Entsorgungsfachbetrieb</div>
       <div><b>bis 30.000 kg</b>geeichte Brückenwaage</div>
+      <div><b>bis 3.000 kg</b>geeichte Plattformwaage</div>
     </div>
   </div>
   <span class="scroll-hint" aria-hidden="true"></span>
