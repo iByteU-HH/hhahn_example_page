@@ -104,7 +104,7 @@ h3{font-size:clamp(1.25rem,1.8vw,1.6rem);letter-spacing:-.015em;font-weight:700}
 /* ---------------- Hero (Startseite) ---------------- */
 .hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;background:#0b0f18}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:14%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
 .hero-inner{position:relative;z-index:2;padding:0 0 clamp(64px,10vh,120px)}
 .hero h1{max-width:12ch;margin-bottom:.35em}
 @media (min-width:1101px){.hero h1{font-size:clamp(2.6rem,5.2vw,5rem)}}
