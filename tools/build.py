@@ -20,11 +20,7 @@ ICON = {
     "clock": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
 }
 
-LOGO = '''<svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-  <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9cc6ff"/><stop offset=".5" stop-color="#2f74ee"/><stop offset="1" stop-color="#0f2a66"/></linearGradient></defs>
-  <circle cx="24" cy="24" r="21" fill="none" stroke="url(#lg)" stroke-width="4"/>
-  <path d="M15 14v20M15 24h8M23 14v20M27 14v20M27 24h7M34 14v20" stroke="#e8edf5" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-</svg>'''
+LOGO = ''  # kein eigenes Bildzeichen – nur die Firmen-Wortmarke als Text
 
 def header(active):
     cur = ' aria-current="page"'
@@ -34,7 +30,7 @@ def header(active):
 <header class="site-header">
   <div class="wrap nav">
     <a class="brand" href="index.html" aria-label="Helmuth Hahn – Startseite">{LOGO}
-      <span class="brand-text"><b>Helmuth Hahn</b><small>Metallrecycling · seit 1926</small></span></a>
+      <span class="brand-text"><b>Helmuth Hahn</b><small>GmbH &amp; Co. KG</small></span></a>
     <nav aria-label="Hauptnavigation"><ul class="menu">{items}</ul></nav>
     <div class="nav-cta">
       <span class="status"><i></i><span>Öffnungszeiten</span></span>
@@ -85,7 +81,7 @@ def page(file, title, desc, body, extra_js="", body_class=""):
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon.ico">
 <link rel="preload" href="assets/fonts/interdisplay-800.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/img-fallback.js"></script>
@@ -160,7 +156,10 @@ index_body = f'''
 <section class="hero" aria-label="100 Jahre Helmuth Hahn">
   <canvas id="scrap" aria-hidden="true"></canvas>
   <div class="wrap hero-inner">
-    <span class="eyebrow">Entsorgungsfachbetrieb · Hamburg</span>
+    <div class="hero-brand reveal">
+      <span class="hb-name">Helmuth Hahn</span>
+      <span class="hb-sub"><b>GmbH &amp; Co. KG</b><i></i>Entsorgungsfachbetrieb · Hamburg</span>
+    </div>
     <h1 class="split-text">Aus Schrott wird <span class="grad">Wert.</span> Seit 1926.</h1>
     <p class="lead reveal" style="--d:.5s">Die Helmuth Hahn GmbH &amp; Co. KG handelt und verwertet alle Arten von NE-Metallen und Eisenschrott – für Privat und Gewerbe, zu fairen Tagespreisen.</p>
     <div class="hero-actions reveal" style="--d:.7s">

@@ -68,7 +68,7 @@ h3{font-size:clamp(1.25rem,1.8vw,1.6rem);letter-spacing:-.015em;font-weight:700}
 .site-header.scrolled{background:rgba(11,14,20,.72);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-color:var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand-mark{width:40px;height:40px;flex:none}
+
 .brand-text{display:flex;flex-direction:column;line-height:1}
 .brand-text b{font:800 1.18rem/1 var(--display);letter-spacing:-.02em}
 .brand-text small{white-space:nowrap;font:500 .7rem/1 var(--font);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:5px}
@@ -383,3 +383,16 @@ label.f{display:grid;gap:6px;font-size:.85rem;color:var(--muted)}
 }
 
 @media (max-width:1100px){.scroll-hint{display:none}}
+
+/* Firmenname im Startseiten-Hero */
+.hero-brand{display:flex;flex-direction:column;gap:10px;margin-bottom:clamp(22px,3vw,34px)}
+.hb-name{font:800 clamp(2.6rem,5.6vw,5rem)/.92 var(--display);letter-spacing:-.035em;
+  background:linear-gradient(180deg,#ffffff 0%,#dfe8f6 55%,#9fb4d2 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 24px rgba(47,123,255,.25))}
+.hb-sub{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;font:600 clamp(.8rem,1.1vw,.95rem)/1.2 var(--font);letter-spacing:.2em;text-transform:uppercase;color:var(--copper-2)}
+.hb-sub b{color:var(--text);font-weight:600;letter-spacing:.14em}
+.hb-sub i{width:36px;height:1px;background:currentColor;opacity:.7}
+.hero h1{font-size:clamp(1.9rem,3.6vw,3.3rem)!important;max-width:16ch;color:var(--muted)}
+.hero h1 .grad{font-weight:800}
+
+@media (min-width:1101px){.hero .lead{max-width:44ch}}
