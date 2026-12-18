@@ -1,6 +1,6 @@
 # Helmuth Hahn GmbH & Co. KG – Beispiel-Relaunch
 
-So könnte **helmuthhahn.de** nach heutigem Stand aussehen: helles Design mit blauen Akzenten, dunkelblauen Kopfbereichen, Animationen und Effekten. Es gibt keinen Baukasten und keine Abhängigkeiten, sondern nur HTML, CSS und JavaScript.
+So könnte **helmuthhahn.de** nach heutigem Stand aussehen: dunkles Design mit blauen Akzenten, Animationen und Effekten. Es gibt keinen Baukasten und keine Abhängigkeiten, sondern nur HTML, CSS und JavaScript.
 
 Inhalte und Bilder stammen von der bestehenden Seite, mit Stand 18.12.2026 einschließlich der noch unveröffentlichten Änderungen: Zertifizierungsseite, neue Preise und kein Bleigewichte-Balken mehr.
 

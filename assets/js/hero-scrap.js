@@ -102,11 +102,11 @@
   }
 
   function bg() {
-    const lg = ctx.createLinearGradient(0, 0, W, H); lg.addColorStop(0, '#0c1a3c'); lg.addColorStop(1, '#0a1430');
+    const lg = ctx.createLinearGradient(0, 0, W, H); lg.addColorStop(0, '#0d1220'); lg.addColorStop(1, '#0a0d15');
     ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
     const gx = (NX0 + NX1) / 2, gy = (NY0 + NY1) / 2;
     const g = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(W, H) * .6);
-    g.addColorStop(0, 'rgba(48,96,190,.85)'); g.addColorStop(.45, 'rgba(24,52,112,.55)'); g.addColorStop(1, 'rgba(12,26,60,0)');
+    g.addColorStop(0, 'rgba(36,74,150,.75)'); g.addColorStop(.45, 'rgba(20,38,80,.5)'); g.addColorStop(1, 'rgba(11,14,22,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     // feines Raster wie Riffelblech
     ctx.strokeStyle = 'rgba(160,200,255,.05)'; ctx.lineWidth = 1;

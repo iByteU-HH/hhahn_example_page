@@ -23,7 +23,7 @@ ICON = {
 LOGO = '''<svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
   <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9cc6ff"/><stop offset=".5" stop-color="#2f74ee"/><stop offset="1" stop-color="#0f2a66"/></linearGradient></defs>
   <circle cx="24" cy="24" r="21" fill="none" stroke="url(#lg)" stroke-width="4"/>
-  <path d="M15 14v20M15 24h8M23 14v20M27 14v20M27 24h7M34 14v20" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+  <path d="M15 14v20M15 24h8M23 14v20M27 14v20M27 24h7M34 14v20" stroke="#e8edf5" stroke-width="3.2" stroke-linecap="round" fill="none"/>
 </svg>'''
 
 def header(active):
@@ -80,7 +80,7 @@ def page(file, title, desc, body, extra_js="", body_class=""):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
-<meta name="theme-color" content="#0f2a66">
+<meta name="theme-color" content="#0b0e14">
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:type" content="website">
